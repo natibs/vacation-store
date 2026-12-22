@@ -32,6 +32,10 @@
     </div>
 
     <nav class="navMenuList">
+      <a routerLink="/account/vacations" class="navMenuItem" (click)="closeMenu()">
+        <svg lucideLuggage [size]="18"></svg>
+        My Vacations
+      </a>
       <a routerLink="/account/settings" class="navMenuItem" (click)="closeMenu()">
         <svg lucideSettings [size]="18"></svg>
         Settings

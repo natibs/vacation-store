@@ -26,5 +26,8 @@
     <button natiUiButton type="submit" class="authSubmit" [loading]="submitting()">Log in</button>
   </form>
 
-  <span auth-card-footer>Don't have an account? <a routerLink="/signup">Sign up</a></span>
+  <span auth-card-footer
+    >Don't have an account?
+    <a routerLink="/signup" [queryParams]="signupQueryParams">Sign up</a></span
+  >
 </app-auth-card>

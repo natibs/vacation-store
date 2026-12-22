@@ -35,18 +35,38 @@ export class ResultsComponent {
   constructor() {
     // The URL is the source of truth for a direct link/refresh — sync it into
     // the shared search state once per navigation, without re-tracking it.
+    // This also reopens the details modal when landing here with a `viewPlace`
+    // param (e.g. returning from login after trying to book while signed out).
     effect(() => {
       const params = this.queryParams();
-      untracked(() => this.searchState.applyQueryParams(params));
+      untracked(() => {
+        this.searchState.applyQueryParams(params);
+
+        const viewPlaceId = params.get('viewPlace');
+        if (viewPlaceId && this.selectedPlace()?.id !== viewPlaceId) {
+          const place = this.placesService.getById(viewPlaceId);
+          if (place) this.selectedPlace.set(place);
+        }
+      });
     });
   }
 
   protected openDetails(place: VacationPlace): void {
     this.selectedPlace.set(place);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { viewPlace: place.id },
+      queryParamsHandling: 'merge',
+    });
   }
 
   protected closeDetails(): void {
     this.selectedPlace.set(null);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { viewPlace: null },
+      queryParamsHandling: 'merge',
+    });
   }
 
   protected backToHome(): void {

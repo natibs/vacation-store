@@ -1,9 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { NatiUiButtonDirective, NatiUiInputDirective, NatiUiToastService } from 'ui-components';
+import { NatiUiButtonDirective, NatiUiImagePickerComponent, NatiUiInputDirective, NatiUiToastService } from 'ui-components';
 import { AuthCardComponent } from '../../../components/auth-card/auth-card.component';
-import { ProfilePictureInputComponent } from '../../../components/profile-picture-input/profile-picture-input.component';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
@@ -15,7 +14,7 @@ import { AuthService } from '../../../services/auth.service';
     NatiUiInputDirective,
     NatiUiButtonDirective,
     AuthCardComponent,
-    ProfilePictureInputComponent,
+    NatiUiImagePickerComponent,
   ],
   templateUrl: './settings.component.html',
   styleUrl: './settings.component.scss',

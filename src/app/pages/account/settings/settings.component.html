@@ -1,6 +1,6 @@
 <app-auth-card title="Settings" subtitle="Update your profile details.">
   <form class="authForm" [formGroup]="form" (ngSubmit)="submit()">
-    <app-profile-picture-input [(value)]="pictureUrl" />
+    <nati-ui-image-picker [(value)]="pictureUrl" />
 
     <div class="authFormRow">
       <input natiUiInput formControlName="firstName" label="First name" autocomplete="given-name" />

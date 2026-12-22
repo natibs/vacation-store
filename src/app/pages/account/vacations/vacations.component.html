@@ -1,0 +1,56 @@
+<section class="vacationsHero">
+  <div class="vacationsHeroInner">
+    <h1 natiUiHeading [size]="'h2'" class="vacationsTitle">My Vacations</h1>
+    <p class="vacationsSubtitle">
+      @if (vacations().length) {
+        {{ vacations().length }} {{ vacations().length === 1 ? 'place' : 'places' }} saved
+      } @else {
+        Places you book will show up here.
+      }
+    </p>
+  </div>
+</section>
+
+@if (vacations().length) {
+  <div class="vacationsGrid">
+    @for (item of vacations(); track item.place.id) {
+      <div class="vacationCard">
+        <div class="vacationCardImageWrap">
+          <img
+            class="vacationCardImage"
+            [src]="item.place.images[0]"
+            [alt]="item.place.name"
+            loading="lazy"
+          />
+          <span class="vacationCardRating">★ {{ item.place.rating.toFixed(1) }}</span>
+        </div>
+        <div class="vacationCardBody">
+          <div class="vacationCardTitleRow">
+            <span class="vacationCardName">{{ item.place.name }}</span>
+            <span class="vacationCardCanton">{{ item.place.canton }}</span>
+          </div>
+          <span class="vacationCardPrice">
+            <strong>CHF {{ item.place.pricePerNight }}</strong> / night · up to
+            {{ item.place.maxGuests }} guests
+          </span>
+          <button
+            type="button"
+            natiUiButton
+            variant="outline"
+            size="sm"
+            class="vacationCardRemove"
+            (click)="remove(item.place.id, item.place.name)"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="vacationsEmpty">
+    <p class="vacationsEmptyTitle">No saved vacations yet</p>
+    <p class="vacationsEmptyText">Browse stays and tap "Book now" to add them here.</p>
+    <a natiUiButton variant="outline" size="sm" routerLink="/">Browse stays</a>
+  </div>
+}
