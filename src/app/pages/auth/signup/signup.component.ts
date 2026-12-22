@@ -1,7 +1,7 @@
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NatiUiButtonDirective, NatiUiErrorMessageComponent, NatiUiInputDirective } from 'ui-components';
 import { AuthCardComponent } from '../../../components/auth-card/auth-card.component';
 import { PasswordRequirementsComponent } from '../../../components/password-requirements/password-requirements.component';
@@ -27,6 +27,10 @@ import { passwordComplexityValidator } from '../../../validators/password-rules'
 export class SignupComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  protected readonly returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+  protected readonly loginQueryParams = this.returnUrl ? { returnUrl: this.returnUrl } : null;
 
   protected readonly form = new FormGroup({
     firstName: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -78,7 +82,7 @@ export class SignupComponent {
         password: value.password,
         pictureUrl: null,
       });
-      this.router.navigateByUrl('/');
+      this.router.navigateByUrl(this.returnUrl ?? '/');
     } catch (error) {
       if (error instanceof AuthError) {
         this.formError.set(error.message);

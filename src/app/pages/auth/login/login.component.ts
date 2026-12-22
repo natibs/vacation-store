@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NatiUiButtonDirective, NatiUiErrorMessageComponent, NatiUiInputDirective } from 'ui-components';
 import { AuthCardComponent } from '../../../components/auth-card/auth-card.component';
 import { AuthError, AuthService } from '../../../services/auth.service';
@@ -22,6 +22,10 @@ import { AuthError, AuthService } from '../../../services/auth.service';
 export class LoginComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  protected readonly returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+  protected readonly signupQueryParams = this.returnUrl ? { returnUrl: this.returnUrl } : null;
 
   protected readonly form = new FormGroup({
     email: new FormControl('', {
@@ -45,7 +49,7 @@ export class LoginComponent {
     this.submitting.set(true);
     try {
       await this.authService.login(email, password);
-      this.router.navigateByUrl('/');
+      this.router.navigateByUrl(this.returnUrl ?? '/');
     } catch (error) {
       this.formError.set(
         error instanceof AuthError ? error.message : 'Something went wrong. Please try again.',

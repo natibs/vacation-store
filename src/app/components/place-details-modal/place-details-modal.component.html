@@ -27,7 +27,9 @@
       <span class="placeDetailsPrice">
         <strong>CHF {{ p.pricePerNight }}</strong> / night · up to {{ p.maxGuests }} guests
       </span>
-      <button natiUiButton (click)="book()">Book now</button>
+      <button natiUiButton [variant]="isSaved() ? 'outline' : 'primary'" (click)="book()">
+        {{ isSaved() ? '✓ Added to your vacations' : 'Book now' }}
+      </button>
     </div>
   }
 </nati-ui-modal>
